@@ -2,8 +2,8 @@
  * "Add to playlist" prompt.
  *
  * Reachable by long-pressing any track row or search result. Only user-created
- * playlists can be added to — the four seeded ones are demo content standing in
- * for what Supabase will serve, so editing them would be misleading.
+ * playlists can be added to — the four seeded ones are read-only demo chrome;
+ * real playlists sync through Supabase.
  */
 
 import { useState } from 'react';
