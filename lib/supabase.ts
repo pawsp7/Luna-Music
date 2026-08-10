@@ -17,8 +17,21 @@ import type { Database } from '@/types/database';
 
 const EXTRA = (Constants.expoConfig?.extra ?? {}) as Record<string, string | undefined>;
 
-export const SUPABASE_URL =
-  process.env.EXPO_PUBLIC_SUPABASE_URL ?? EXTRA.supabaseUrl ?? '';
+/**
+ * Accepts the real API host (`https://xyz.supabase.co`) or a pasted dashboard
+ * settings URL (`…/dashboard/project/xyz/settings/…`) and normalizes to the API host.
+ */
+export function normalizeSupabaseUrl(raw: string): string {
+  const value = raw.trim();
+  if (!value) return '';
+  const fromDashboard = value.match(/supabase\.com\/dashboard\/project\/([a-z0-9]+)/i);
+  if (fromDashboard) return `https://${fromDashboard[1]}.supabase.co`;
+  return value.replace(/\/$/, '');
+}
+
+export const SUPABASE_URL = normalizeSupabaseUrl(
+  process.env.EXPO_PUBLIC_SUPABASE_URL ?? EXTRA.supabaseUrl ?? '',
+);
 /** Accepts legacy anon JWT or the newer `sb_publishable_...` key. */
 export const SUPABASE_ANON_KEY =
   process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY ??
