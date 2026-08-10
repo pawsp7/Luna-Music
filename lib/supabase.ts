@@ -19,8 +19,13 @@ const EXTRA = (Constants.expoConfig?.extra ?? {}) as Record<string, string | und
 
 export const SUPABASE_URL =
   process.env.EXPO_PUBLIC_SUPABASE_URL ?? EXTRA.supabaseUrl ?? '';
+/** Accepts legacy anon JWT or the newer `sb_publishable_...` key. */
 export const SUPABASE_ANON_KEY =
-  process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY ?? EXTRA.supabaseAnonKey ?? '';
+  process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY ??
+  process.env.EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY ??
+  EXTRA.supabaseAnonKey ??
+  EXTRA.supabasePublishableKey ??
+  '';
 
 export function isSupabaseConfigured() {
   return Boolean(SUPABASE_URL && SUPABASE_ANON_KEY);
